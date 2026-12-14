@@ -4,6 +4,7 @@ import { ChevronRight } from 'lucide-react';
 import Navigation from '../sections/Navigation';
 import FooterSection from '../sections/FooterSection';
 import TransferCostCalculator from '../components/TransferCostCalculator';
+import InspectionCta from '../components/InspectionCta';
 
 const SITE_URL = 'https://www.carchecking.com.ar';
 const CANONICAL = '/calculadora-de-costos-de-transferencia';
@@ -117,6 +118,8 @@ export default function CalculadoraTransferenciaPage() {
               <h2 className="text-xl font-bold text-[#F4F1EC] mb-4">Estimador de costos de transferencia</h2>
               <TransferCostCalculator />
             </div>
+
+            <InspectionCta stage="calculator" source="calculadora-de-costos-de-transferencia" className="mb-6" />
 
             {/* Worked example */}
             <div className="bg-[#141416] border border-[#C8A161]/20 rounded-xl p-6 mb-6">

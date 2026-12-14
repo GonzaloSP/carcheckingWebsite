@@ -1,5 +1,6 @@
 'use client';
 import Navigation from '../sections/Navigation';
+import InspectionCta from '../components/InspectionCta';
 
 const base = '';
 
@@ -39,6 +40,8 @@ export default function ReciboDeSenaPage() {
               </p>
             </div>
 
+            <InspectionCta stage="sena" source="recibo-de-sena-de-venta-de-vehiculo" className="mt-8" />
+
             <div className="mt-10">
               <h2 className="text-xl font-semibold text-[#F4F1EC] mb-3">Recomendaciones rápidas</h2>
               <ul className="space-y-2">
@@ -53,6 +56,14 @@ export default function ReciboDeSenaPage() {
                 <li className="flex items-start gap-3 text-[#B8B2AA]">
                   <span className="w-1.5 h-1.5 bg-[#C8A161] rounded-full mt-2 flex-shrink-0" />
                   <span>Acordá plazos y condiciones (por ejemplo: inspección, verificación, transferencia).</span>
+                </li>
+                <li className="flex items-start gap-3 text-[#B8B2AA]">
+                  <span className="w-1.5 h-1.5 bg-[#C8A161] rounded-full mt-2 flex-shrink-0" />
+                  <span>
+                    Si todavía no revisaste el auto, podés dejar escrito que la operación queda sujeta a una
+                    revisión mecánica y a que el informe de dominio no muestre deudas, prendas ni inhibiciones.
+                    Así, si aparece un problema, las dos partes saben de antemano qué pasa con la seña.
+                  </span>
                 </li>
               </ul>
             </div>

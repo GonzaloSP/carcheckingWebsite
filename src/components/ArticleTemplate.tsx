@@ -10,6 +10,7 @@ import Navigation from '../sections/Navigation';
 import { whatsappUrl } from '../config/whatsapp';
 import { trackEvent, type AnalyticsEventName } from '../lib/analytics';
 import TransferCostCalculator from './TransferCostCalculator';
+import InspectionCta, { parseInspectionCtaMarker } from './InspectionCta';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -190,6 +191,15 @@ export default function ArticleTemplate({
       }
       flushTable();
 
+      const ctaStage = parseInspectionCtaMarker(trimmed);
+      if (ctaStage) {
+        flushList();
+        elements.push(
+          <InspectionCta key={`insp-${key++}`} stage={ctaStage} source={canonicalUrl} className="my-8" />
+        );
+        return;
+      }
+
       if (trimmed === '[[transfer_cost_calculator]]') {
         flushList();
         elements.push(
@@ -295,7 +305,7 @@ export default function ArticleTemplate({
         <main className="pt-24 pb-16">
           {/* Hero Image */}
           <div className="relative h-[40vh] lg:h-[50vh] mb-8">
-            <img src={image} alt={title} className="w-full h-full object-cover" />
+            <img src={/^(https?:)?\//.test(image) ? image : `/${image}`} alt={title} className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0D] via-[#0B0B0D]/50 to-transparent" />
           </div>
 
@@ -373,7 +383,7 @@ export default function ArticleTemplate({
                   <div className="sticky top-24 space-y-8">
                     {/* CTA Box */}
                     <div className="bg-[#141416] border border-[#2a2a2c] rounded-lg p-6">
-                      <h3 className="text-lg font-bold text-[#F4F1EC] mb-3">¿Necesita verificar un vehículo?</h3>
+                      <h3 className="text-lg font-bold text-[#F4F1EC] mb-3">¿Necesitás verificar un auto que estás por comprar?</h3>
                       <p className="text-sm text-[#B8B2AA] mb-4">
                         Más de 350 puntos de inspección. Informe escrito con fotos.
                       </p>

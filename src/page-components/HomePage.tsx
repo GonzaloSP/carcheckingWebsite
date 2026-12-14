@@ -12,6 +12,7 @@ import ServicesSection from '../sections/ServicesSection';
 import MultasToolsSection from '../sections/MultasToolsSection';
 import TestimonialsSection from '../sections/TestimonialsSection';
 import RevisionFaqSection from '../sections/RevisionFaqSection';
+import SampleReportSection from '../sections/SampleReportSection';
 import BookingSection from '../sections/BookingSection';
 import FooterSection from '../sections/FooterSection';
 
@@ -80,6 +81,7 @@ function HomePage() {
           <ServicesSection />
           <WhatWeCheckSection />
           <HowItWorksSection />
+          <SampleReportSection />
           <CoverageSection />
           <RevisionFaqSection />
           <TestimonialsSection />

@@ -228,7 +228,7 @@ export default function BlogPage() {
         <div className="px-6 lg:px-12 mt-20">
           <div className="max-w-6xl mx-auto bg-[#141416] border border-[#2a2a2c] rounded-lg p-8 lg:p-12 text-center">
             <h2 className="text-2xl lg:text-3xl font-bold text-[#F4F1EC] mb-4">
-              ¿Necesita verificar un vehículo?
+              ¿Necesitás verificar un auto que estás por comprar?
             </h2>
             <p className="text-[#B8B2AA] mb-6 max-w-xl mx-auto">
               Más de 350 puntos de inspección. Informe escrito con fotos. Servicio a domicilio.

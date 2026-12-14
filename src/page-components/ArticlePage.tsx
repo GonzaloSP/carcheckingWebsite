@@ -12,6 +12,7 @@ import { Calendar, User, Tag, ArrowLeft, MessageCircle, FileCheck, Wrench } from
 import { whatsappUrl } from '../config/whatsapp';
 import { trackEvent } from '../lib/analytics';
 import TransferCostCalculator from '../components/TransferCostCalculator';
+import InspectionCta, { parseInspectionCtaMarker } from '../components/InspectionCta';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -168,6 +169,15 @@ export default function ArticlePage({ slug }: { slug: string }) {
       }
 
       // Component injection markers
+      const ctaStage = parseInspectionCtaMarker(trimmed);
+      if (ctaStage) {
+        flushAll();
+        elements.push(
+          <InspectionCta key={`insp-${key++}`} stage={ctaStage} source={rawSlug} className="my-8" />
+        );
+        return;
+      }
+
       if (trimmed === '[[transfer_cost_calculator]]') {
         flushAll();
         elements.push(
@@ -282,7 +292,7 @@ export default function ArticlePage({ slug }: { slug: string }) {
           {/* Hero Image */}
           <div className="relative h-[40vh] lg:h-[50vh] mb-8">
             <img
-              src={article.image}
+              src={/^(https?:)?\//.test(article.image) ? article.image : `/${article.image}`}
               alt={article.title}
               className="w-full h-full object-cover"
             />
@@ -362,7 +372,9 @@ export default function ArticlePage({ slug }: { slug: string }) {
                     const isGestoria = article.tags.some(t => gestoriaTags.includes(t));
                     if (isGestoria) {
                       return (
-                        <div className="mt-10 p-6 bg-[#141416] border border-[#C8A161]/30 rounded-lg">
+                        <>
+                        <InspectionCta source={rawSlug} className="mt-10" />
+                        <div className="mt-6 p-6 bg-[#141416] border border-[#C8A161]/30 rounded-lg">
                           <div className="flex items-start gap-4">
                             <div className="w-10 h-10 rounded-full bg-[#C8A161]/10 flex items-center justify-center flex-shrink-0">
                               <FileCheck className="w-5 h-5 text-[#C8A161]" />
@@ -372,7 +384,7 @@ export default function ArticlePage({ slug }: { slug: string }) {
                                 ¿Necesitás ayuda con la transferencia?
                               </h3>
                               <p className="text-sm text-[#B8B2AA] mb-4">
-                                Nuestros gestores se encargan de todo el trámite: formularios, registro automotor, verificación. Sin filas, sin errores.
+                                Nuestros gestores se encargan de todo el trámite: formularios, registro automotor y verificación de la documentación. Sin filas, sin errores.
                               </p>
                               <Link
                                 href="/servicio-gestoria"
@@ -384,35 +396,10 @@ export default function ArticlePage({ slug }: { slug: string }) {
                             </div>
                           </div>
                         </div>
+                        </>
                       );
                     }
-                    return (
-                      <div className="mt-10 p-6 bg-[#141416] border border-[#C8A161]/30 rounded-lg">
-                        <div className="flex items-start gap-4">
-                          <div className="w-10 h-10 rounded-full bg-[#C8A161]/10 flex items-center justify-center flex-shrink-0">
-                            <Wrench className="w-5 h-5 text-[#C8A161]" />
-                          </div>
-                          <div className="flex-1">
-                            <h3 className="text-lg font-bold text-[#F4F1EC] mb-1">
-                              ¿Comprás un auto usado?
-                            </h3>
-                            <p className="text-sm text-[#B8B2AA] mb-4">
-                              Revisamos el vehículo en el lugar que elijas: +350 puntos de inspección, escaneo OBD y un informe escrito con fotos.
-                            </p>
-                            <button
-                              onClick={() => {
-                                trackEvent('cta_click', { source: 'article_bottom', type: 'inspeccion', slug: rawSlug });
-                                openWhatsApp();
-                              }}
-                              className="btn-primary inline-flex items-center gap-2"
-                            >
-                              <MessageCircle className="w-4 h-4" />
-                              Solicitar inspección
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    );
+                    return <InspectionCta source={rawSlug} className="mt-10" />;
                   })()}
 
                   {/* Back to Blog */}
@@ -433,7 +420,7 @@ export default function ArticlePage({ slug }: { slug: string }) {
                     {/* CTA Box */}
                     <div className="bg-[#141416] border border-[#2a2a2c] rounded-lg p-6">
                       <h3 className="text-lg font-bold text-[#F4F1EC] mb-3">
-                        ¿Necesita verificar un vehículo?
+                        ¿Necesitás verificar un auto que estás por comprar?
                       </h3>
                       <p className="text-sm text-[#B8B2AA] mb-4">
                         Más de 350 puntos de inspección. Informe escrito con fotos.

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import VerificacionPolicialLocationPage from '@/page-components/VerificacionPolicialLocationPage';
 import { locations, getLocationBySlug } from '@/data/locations';
+import { vpMeta } from '@/data/verificacion-policial-plants';
 
 export async function generateStaticParams() {
   return locations.map((l) => ({ slug: l.slug }));
@@ -19,15 +20,16 @@ export async function generateMetadata({
   }
   const place = location.name;
   const canonicalUrl = `https://www.carchecking.com.ar/verificacion-policial-en/${slug}`;
+  const { title, description } = vpMeta(place, slug);
   return {
-    title: `Verificación policial en ${place} – Requisitos y costos | carChecking`,
-    description: `Guía práctica para hacer la verificación policial en ${place}: cuándo conviene, qué papeles llevar, cuánto puede costar y consejos para comprar/vender sin sorpresas.`,
+    title,
+    description,
     alternates: { canonical: canonicalUrl },
     openGraph: {
       type: 'website',
       url: canonicalUrl,
       title: `Verificación policial en ${place} | carChecking`,
-      description: `Guía práctica para la verificación policial en ${place}.`,
+      description,
     },
   };
 }

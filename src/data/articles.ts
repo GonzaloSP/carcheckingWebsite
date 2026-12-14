@@ -1,5 +1,6 @@
 // Blog Articles Data - Extracted from www.carchecking.com.ar
 // To add a new article, simply add a new object to this array
+import { servicePriceText } from '../config/pricing';
 
 export interface Article {
   id: string;
@@ -19,6 +20,30 @@ export interface Article {
 }
 
 const base = '';
+
+// FAQ of the checklist guide: rendered in its content and emitted as FAQPage JSON-LD.
+const CHECKLIST_FAQ: { q: string; a: string }[] = [
+  {
+    q: '¿Qué es lo más importante para revisar en un auto usado?',
+    a: 'Primero los papeles (informe de dominio, multas y deudas), porque son los problemas más difíciles de resolver después. En lo mecánico, el motor y la refrigeración (recalentadas, consumo de aceite) y la estructura (choques importantes o inundación), que son las fallas más caras.',
+  },
+  {
+    q: '¿Por qué conviene ver el auto con el motor frío?',
+    a: 'Porque muchas fallas aparecen solo en frío: arranques difíciles, ruidos de motor, humo al arrancar o un ralentí inestable. Si el vendedor lo arrancó antes de que llegaras, esos síntomas pueden quedar ocultos.',
+  },
+  {
+    q: '¿Puedo revisar un auto usado yo mismo, sin ser mecánico?',
+    a: 'Sí, con una checklist podés descartar los casos más claros. Pero hay fallas que no se ven sin herramientas ni experiencia, como errores guardados en la computadora o reparaciones de chapa bien disimuladas. Para un auto que te interesa en serio, conviene una revisión profesional antes de pagar.',
+  },
+  {
+    q: '¿Cuánto dura la revisión de un auto usado?',
+    a: 'Con esta checklist, entre 30 y 60 minutos más la prueba de manejo. Una revisión profesional completa lleva entre 60 y 120 minutos, según el vehículo y el lugar.',
+  },
+  {
+    q: '¿Cuándo conviene hacer la revisión: antes o después de señar?',
+    a: 'Lo ideal es antes de señar. Si ya señaste, hacela antes de pagar el saldo y de firmar el 08, y dejá escrito en el recibo de seña que la compra queda sujeta a la revisión.',
+  },
+];
 
 export const articles: Article[] = [
   {
@@ -421,110 +446,204 @@ Si estás por comprar un usado, una inspección pre compra auto a domicilio te a
   {
     id: '8',
     slug: 'que-revisar-antes-de-comprar-auto-usado-checklist',
-    title: 'Qué revisar antes de comprar un auto usado: checklist simple (pero muy efectiva)',
-    excerpt: 'Checklist práctica para comprar un auto usado: qué mirar en motor, carrocería, interior, prueba de manejo y señales de choque, inundación o kilometraje adulterado.',
+    title: 'Qué revisar antes de comprar un auto usado: checklist completa (2026)',
+    excerpt: 'Checklist completa para comprar un auto usado: papeles, motor en frío, carrocería, interior, prueba de manejo y señales de choque, inundación o kilometraje adulterado. Con PDF para imprimir.',
     author: 'carChecking',
-    date: '2026-02-02',
+    date: '2026-12-13',
     category: 'Comprando un Vehículo Usado',
-    tags: ['qué revisar antes de comprar un auto usado', 'checklist compra auto usado', 'prueba de manejo', 'auto chocado', 'auto inundado', 'kilometraje adulterado', 'escaneo OBD'],
+    tags: ['qué revisar antes de comprar un auto usado', 'checklist compra auto usado', 'cómo revisar un auto usado', 'prueba de manejo', 'auto chocado', 'auto inundado', 'kilometraje adulterado', 'escaneo OBD'],
     image: `${base}images/hero_car.jpg`,
-    metaTitle: 'Qué revisar al comprar un auto usado: checklist paso a paso | carChecking',
-    metaDescription: 'Checklist práctico para comprar un auto usado: qué mirar en motor, carrocería, interior, prueba de manejo y señales de choque, inundación o kilometraje adulterado.',
+    metaTitle: 'Qué revisar antes de comprar un auto usado: checklist 2026 (PDF) | carChecking',
+    metaDescription: 'Checklist paso a paso para revisar un auto usado antes de comprarlo: papeles, motor en frío, carrocería, interior, prueba de manejo y señales de choque o inundación. Descargala en PDF.',
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Article',
+          headline: 'Qué revisar antes de comprar un auto usado: checklist completa (2026)',
+          datePublished: '2026-02-02',
+          dateModified: '2026-12-13',
+          author: { '@type': 'Organization', name: 'carChecking', url: 'https://www.carchecking.com.ar' },
+          publisher: { '@type': 'Organization', name: 'carChecking', url: 'https://www.carchecking.com.ar' },
+          url: 'https://www.carchecking.com.ar/guias/que-revisar-antes-de-comprar-auto-usado-checklist',
+          inLanguage: 'es-AR',
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: CHECKLIST_FAQ.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+      ],
+    },
     content: `
-## Qué revisar antes de comprar un auto usado: checklist simple (pero muy efectiva)
+## Qué revisar antes de comprar un auto usado: checklist completa
 
-Si estás por comprar un auto usado, te conviene ir con una checklist. No hace falta ser mecánico: con algunas observaciones básicas podés evitar errores típicos.
+Comprar un usado sin revisarlo es apostar. No hace falta ser mecánico para descartar los casos más claros: con esta checklist, una linterna y media hora podés evitar los errores más caros.
 
-Acá tenés una guía práctica con lo que más importa. Y si querés ir a lo seguro, lo ideal es sumar una inspección pre compra profesional (acá explicamos cómo es: [inspección pre compra auto a domicilio](/guias/inspeccion-pre-compra-auto-a-domicilio)). En CABA y GBA podés pedir una [revisión de autos usados a domicilio](/) con mecánico, escaneo e informe con fotos.
+**Descargá la checklist para imprimir:** [checklist-auto-usado-carchecking.pdf](/docs/checklist-auto-usado-carchecking.pdf). Llevala impresa y marcá cada punto mientras mirás el auto.
 
-## 1) Motor: lo que conviene mirar primero
-- ¿Ves pérdidas de aceite o refrigerante?
-- ¿El motor suena parejo o “cascabelea”?
-- ¿Sale humo al acelerar? (ojo con humo azul/blanco/negro)
-- ¿Hay olor fuerte a combustible?
-- ¿El ralentí es estable o tiembla mucho?
+En resumen, el orden que conviene seguir es:
 
-Tip: si el motor está excesivamente lavado, puede ser solo “detailing”… o puede ser para tapar pérdidas.
+- **Papeles** antes de ir a verlo.
+- **Motor en frío**, apenas llegás.
+- **Carrocería y estructura** con luz natural.
+- **Interior, electricidad y tablero.**
+- **Prueba de manejo** de al menos 15 minutos.
+- **Escaneo de la computadora** y revisión profesional si el auto pasó todo lo anterior.
 
-## 2) Refrigeración: clave para evitar una compra cara
-- ¿La temperatura se mantiene normal?
-- ¿El refrigerante se ve limpio?
-- ¿Hay señales de recalentadas (mangueras, depósitos, “mayonesa”)?
+---
 
-Las recalentadas suelen ser de las cosas más caras y más comunes en usados mal mantenidos.
+## 0) Antes de ir a verlo: papeles y deudas
 
-## 3) Caja y embrague (o transmisión)
-- ¿Los cambios entran suave?
-- ¿El embrague patina?
-- ¿Sentís golpes o tironeos?
-- En automáticos: ¿cambia suave o pega tirones?
+Muchas operaciones se caen por los papeles, no por la mecánica. Pedí la patente y revisá desde tu casa:
 
-## 4) Frenos, suspensión y dirección
-- Frenás y el auto: ¿se va para un lado?
-- ¿Vibra el volante al frenar?
-- ¿Golpea al pasar baches?
-- ¿Los neumáticos están gastados parejo?
+- **Informe de dominio:** quién es el titular y si el auto tiene prenda, embargo o inhibiciones. Ver [cómo pedir el informe de dominio](/guias/informe-de-dominio-auto-argentina-caba-gba).
+- **Multas e infracciones:** consultalas por patente en [nuestro buscador de multas](/consultar-multa).
+- **Deuda de patentes** en la jurisdicción donde está radicado.
+- **Título y cédula:** que el vendedor sea el titular (o tenga autorización) y que los datos coincidan con el informe.
+- **VTV vigente**, si corresponde en su jurisdicción.
 
-Desgaste raro en cubiertas = pistas de alineación, amortiguadores o tren delantero.
+Para el detalle de cada papel: [qué papeles revisar al comprar un auto usado](/guias/papeles-auto-usado-argentina-informe-dominio-verificacion-policial).
 
-## 5) Cómo saber si un auto fue chocado (carrocería y detalles)
-- Diferencias de tono en pintura
-- Separaciones raras entre puertas/capot/baúl
-- Tornillos marcados (indican desarme)
-- Ópticas distintas (una nueva y otra vieja)
-- Masilla o soldaduras raras
+### Qué llevar el día que lo vas a ver
 
-Ojo: un choque no siempre significa “no comprar”, pero sí significa revisar bien la reparación y negociar con información.
+- Linterna (aunque sea la del celular).
+- Un imán envuelto en un trapo: en zonas con mucha masilla no pega igual.
+- Papel o trapo blanco para mirar el aceite y los fluidos.
+- Esta checklist impresa.
+- Si podés, alguien que te acompañe y, mejor todavía, un escáner OBD.
 
-## 6) Interior y kilometraje: que sea coherente
-- Volante gastado, pedales gastados, butaca hundida
-- Botones borrados
-- Alfombras muy gastadas
+Pedí verlo **de día y con luz natural**. Con lluvia o de noche es casi imposible ver diferencias de pintura.
 
-Si el auto marca pocos km pero parece “recontra caminado”, sospechá.
+---
 
-## 7) Qué mirar en la prueba de manejo
-- Arranque en frío
-- Ruidos al doblar, frenar o acelerar
-- Vibraciones en ruta
-- Dirección alineada
-- Frenos firmes y sin vibraciones
-- Temperatura estable
+## 1) Motor: miralo en frío
 
-## 8) Cómo detectar un auto inundado (señales típicas)
-- Olor a humedad que no se va
-- Óxido bajo asientos o tornillos del piso
-- Humedad en baúl o rueda de auxilio
-- Fallas eléctricas aleatorias (vidrios, cierre, tablero)
+Pedile al vendedor que **no arranque el auto antes de que llegues**. Un motor que ya está caliente puede esconder arranques difíciles, ruidos y humo que aparecen solo en frío. Si cuando llegás el capot está tibio, preguntá por qué.
 
-Los autos inundados suelen dar problemas eléctricos con el tiempo, incluso si “hoy anda”.
+- ¿Arranca a la primera, en frío?
+- ¿Sale humo por el escape al arrancar o al acelerar? Humo azul suele indicar consumo de aceite; blanco espeso y persistente, posible paso de refrigerante; negro, mezcla rica.
+- ¿El ralentí es estable o tiembla?
+- ¿Hay pérdidas de aceite o refrigerante debajo del auto o sobre el motor?
+- **Aceite:** sacá la varilla y mirá el nivel y el color. Mirá también la tapa de carga: una pasta blanquecina ("mayonesa") puede ser condensación por viajes cortos, pero también puede indicar una falla de junta de tapa de cilindros.
+- ¿Olor fuerte a combustible?
 
-## 9) Cómo saber si el kilometraje fue adulterado (sin volverse loco)
+Tip: un motor exageradamente lavado puede ser solo prolijidad, o puede ser para tapar pérdidas.
 
-No hay un truco mágico, pero estas señales ayudan (si querés profundizar: [guía para verificar que el cuentakilómetros no ha sido alterado](/guias/guia-verificar-cuentakilometros-no-alterado)):
-- Desgaste interior no coincide con los km
-- Historial de service con inconsistencias
-- Escaneo OBD (en algunos modelos se puede contrastar info)
-- Vendedor apurado o evasivo con preguntas
+## 2) Refrigeración: la falla cara más común
 
-## Bonus: escaneo OBD antes de comprar
+- ¿El nivel de refrigerante es correcto y el líquido se ve limpio, sin aceite?
+- ¿Las mangueras están en buen estado, sin parches ni abrazaderas nuevas por todos lados?
+- Durante la prueba, ¿la temperatura se mantiene normal y el electroventilador arranca?
 
-Si podés, pedí un escaneo OBD antes de cerrar. Si te interesa el tema, acá tenés una guía más completa: [para qué sirve escanear un vehículo](/guias/para-que-sirve-escanear-un-vehiculo).
+Las recalentadas están entre los problemas más caros y más comunes en usados mal mantenidos.
 
-Sirve para:
-- Ver fallas activas o pendientes
-- Detectar si borraron errores
-- Encontrar problemas intermitentes
+## 3) Caja y embrague (o transmisión automática)
 
-## Conclusión
+- ¿Los cambios entran suave, sin ruidos ni rascadas?
+- ¿El embrague patina (acelerás y el auto no responde igual)?
+- ¿El pedal de embrague "toma" muy arriba? Puede estar gastado.
+- En automáticos: ¿cambia suave o da tirones o patinadas?
 
-Esta checklist te ayuda a reducir el riesgo. Pero si querés tomar la mejor decisión (y negociar mejor), lo ideal es una inspección pre compra completa: mecánica + prueba + escaneo OBD + informe. Si estás en CABA o GBA, [lo revisamos por vos a domicilio](/).
+## 4) Frenos, suspensión, dirección y neumáticos
+
+- Al frenar, ¿el auto se va para un lado o vibra el volante?
+- ¿Golpea o hace ruido al pasar baches?
+- ¿Los neumáticos están gastados parejo? Un desgaste irregular indica alineación, amortiguadores o tren delantero.
+- **Edad de las cubiertas:** el código DOT termina en cuatro números (semana y año de fabricación). Cubiertas con muchos años aunque tengan dibujo son un gasto cercano: contemplalo en el precio.
+
+## 5) Carrocería: cómo saber si un auto fue chocado
+
+- Diferencias de tono o de brillo en la pintura entre paneles.
+- Separaciones desparejas entre puertas, capot y baúl.
+- Tornillos de guardabarros, capot o bisagras con marcas de llave (indican desarme).
+- Una óptica nueva y otra vieja.
+- Masilla, soldaduras o pintura en zonas que no se ven: debajo de las alfombras del baúl, en los zócalos, en los marcos de las puertas.
+- Pasá el imán por los paneles: si en una zona no pega o pega distinto, puede haber masilla.
+
+Un choque no siempre significa "no comprar", pero sí revisar bien la reparación y negociar con información.
+
+## 6) Interior, electricidad y tablero
+
+- **Testigos del tablero:** al poner contacto (sin arrancar), deben encenderse todos, incluidos airbag, ABS y "check engine", y apagarse al arrancar. Si alguno no se enciende nunca, puede estar anulado para ocultar una falla.
+- Probá todo: levantavidrios, cierre centralizado, luces, bocina, limpiaparabrisas, aire acondicionado y calefacción.
+- Desgaste del volante, la palanca, los pedales y la butaca: ¿es coherente con los kilómetros?
+
+## 7) Cómo detectar un auto inundado
+
+- Olor a humedad que no se va, o perfume en exceso.
+- Óxido en los rieles de los asientos o en los tornillos del piso.
+- Barro o humedad debajo de las alfombras, en el baúl o en el hueco de la rueda de auxilio.
+- Fallas eléctricas aleatorias (vidrios, cierre, tablero).
+
+Los autos inundados suelen dar problemas eléctricos con el tiempo, aunque hoy anden bien.
+
+## 8) Kilometraje: que todo sea coherente
+
+No hay un truco infalible, pero estas señales ayudan (más detalle en la [guía para verificar el cuentakilómetros](/guias/guia-verificar-cuentakilometros-no-alterado)):
+
+- El desgaste del interior no coincide con los kilómetros.
+- El historial de service tiene huecos o fechas y kilómetros que no cierran.
+- Los kilómetros de la última VTV o del último service son mayores que los del tablero.
+- En algunos modelos, el escaneo OBD permite contrastar datos guardados en otros módulos.
+
+[[inspection_cta:checklist]]
+
+## 9) La prueba de manejo
+
+Pedí manejar al menos 15 minutos, con calle y, si se puede, un tramo más rápido:
+
+- Ruidos al doblar, frenar o acelerar.
+- Vibraciones a velocidad de ruta.
+- El auto va derecho con el volante suelto.
+- Frenos firmes, sin vibraciones.
+- La temperatura se mantiene estable.
+- Al volver, mirá de nuevo debajo del auto por pérdidas.
+
+## 10) Escaneo de la computadora (OBD)
+
+El escaneo lee la memoria de fallas de la ECU. Sirve para:
+
+- Ver fallas activas o pendientes.
+- Detectar si borraron errores hace poco (por ejemplo, justo antes de mostrar el auto).
+- Encontrar problemas intermitentes que en una prueba corta no aparecen.
+
+Más detalle: [para qué sirve escanear un vehículo](/guias/para-que-sirve-escanear-un-vehiculo).
+
+---
+
+## Señales de alerta en el vendedor
+
+- No deja revisar el auto con tranquilidad o no acepta una revisión mecánica.
+- Lo arrancó antes de que llegaras y no te deja verlo en frío.
+- El que vende no es el titular y no tiene cómo demostrar que puede venderlo.
+- El precio está muy por debajo del mercado y hay apuro por cerrar.
+- No tiene título o cédula, o los datos no coinciden.
+
+## Qué hacer con lo que encontraste
+
+- **Detalles menores:** usalos para negociar. Un presupuesto de lo que hay que arreglar es el mejor argumento.
+- **Fallas importantes** (motor, caja, estructura, inundación): no avances, por más tentador que sea el precio.
+- **Si vas a señar:** dejá escrito que la operación queda sujeta a la revisión mecánica y a que los papeles estén en orden. Tenés un modelo en [recibo de seña de venta de vehículo](/guias/recibo-de-sena-de-venta-de-vehiculo).
+
+## Revisión profesional antes de comprar
+
+Esta checklist sirve para descartar autos. Para decidir si comprar uno que pasó el primer filtro, conviene una revisión completa: mecánica, carrocería, escaneo OBD y prueba de manejo, con un informe escrito. En CABA y GBA hacemos la [revisión de autos usados a domicilio](/) por ${servicePriceText()}. Podés ver [un informe de ejemplo](/#informe-ejemplo) para saber qué vas a recibir.
+
+## Preguntas frecuentes
+
+${CHECKLIST_FAQ.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
 
 ## También te puede interesar
 
 [Inspección pre compra auto a domicilio: qué incluye y por qué conviene](/guias/inspeccion-pre-compra-auto-a-domicilio)
 
-[Papeles para comprar un auto usado en Argentina: guía simple](/guias/papeles-auto-usado-argentina-informe-dominio-verificacion-policial)
+[Dónde revisar un auto antes de comprarlo en CABA y GBA](/guias/donde-revisar-auto-antes-de-comprar-caba-gba)
+
+[Cómo saber si un auto es robado](/guias/como-saber-si-un-auto-es-robado-argentina)
     `
   },
   {
@@ -556,6 +675,8 @@ El **informe de dominio** te ayuda a ver información clave del vehículo, por e
 - Si hay **embargos** u otras restricciones
 
 En otras palabras: te ayuda a evitar comprar un auto que después sea difícil (o imposible) de transferir como corresponde.
+
+[[inspection_cta:policial]]
 
 ## 2) Verificación policial auto usado
 
@@ -1156,6 +1277,8 @@ Aunque sea por WhatsApp, dejá asentado:
 
 ---
 
+[[inspection_cta:transfer]]
+
 ## Qué gastos existen en una transferencia (para hablar con precisión)
 
 Cuando alguien dice “la transferencia”, en realidad suele englobar varios conceptos. Los más comunes:
@@ -1409,6 +1532,8 @@ Si el auto es de una marca específica (por ejemplo, un Peugeot 308, un Corolla,
 
 ---
 
+[[inspection_cta:price]]
+
 ## Factores que suben o bajan el precio de un usado
 
 No todos los autos del mismo modelo valen lo mismo. Acá van los factores clave:
@@ -1570,6 +1695,8 @@ Estos costos son elevados y, salvo que se negocie otra cosa, los asume el compra
 > **Tip:** siempre conviene dejar claro quién paga qué **antes** de cerrar el trato.
 
 ---
+
+[[inspection_cta:transfer]]
 
 ## ¿Qué pasa si el vendedor no quiere firmar el 08?
 
@@ -3013,6 +3140,8 @@ Un gestor puede ayudar con:
 
 ---
 
+[[inspection_cta:transfer]]
+
 ## Opción 2: Firmar y certificar el 08 primero
 
 Si conseguís turno para firma/certificación, podés avanzar con el 08 y luego completar la transferencia.
@@ -3117,6 +3246,8 @@ El costo total de la **transferencia de vehículos** en Argentina en 2026 depend
 *Valores orientativos a marzo 2026. Los aranceles DNRPA se actualizan periódicamente.*
 
 ---
+
+[[inspection_cta:transfer]]
 
 ## Cuánto cuesta una transferencia de auto: ejemplos por valor de vehículo
 
@@ -3234,6 +3365,8 @@ En Provincia de Buenos Aires el trámite se hace en el Registro Seccional corres
 
 ---
 
+[[inspection_cta:transfer]]
+
 ## Formulario 08: el documento clave de la transferencia de auto
 
 El **Formulario 08** es la declaración jurada de transferencia de dominio. El vendedor debe:
@@ -3296,6 +3429,8 @@ En general, **no**. La transferencia requiere la firma del titular (o representa
 La excepción práctica: si ya contás con el **Formulario 08 firmado y certificado**, podés continuar el trámite sin que el vendedor esté presente.
 
 ---
+
+[[inspection_cta:transfer]]
 
 ## Si no tenés 08 firmado
 
@@ -3421,6 +3556,8 @@ De las personas:
 - representación si firma otra persona.
 
 ---
+
+[[inspection_cta:transfer]]
 
 ## Paso a paso (resumen)
 
