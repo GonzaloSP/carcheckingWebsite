@@ -1473,14 +1473,13 @@ Si vas a señar un auto, conviene dejar constancia por escrito del monto, la fec
 - Fecha y lugar
 - Plazo para completar la operación
 - Condiciones de devolución / penalidades
+- Si todavía no revisaste el auto: que la operación queda sujeta a una revisión mecánica y a que el informe de dominio no muestre deudas, prendas ni inhibiciones. Así, si aparece un problema, las dos partes saben de antemano qué pasa con la seña.
 
----
+[[inspection_cta:sena]]
 
-## Recomendación
+## Antes de pagar el resto
 
-Antes de señar, además de la documentación, es clave revisar el estado real del vehículo.
-
-- **Solicitar turno:** [/solicitar-turno](/solicitar-turno)
+La seña reserva el auto, pero el momento de revisarlo es antes de pagar el saldo y de firmar el 08. Para revisarlo vos primero, usá la [checklist para comprar un auto usado](/guias/que-revisar-antes-de-comprar-auto-usado-checklist), y para los papeles, la guía de [qué papeles revisar al comprar un auto usado](/guias/papeles-auto-usado-argentina-informe-dominio-verificacion-policial).
     `,
   },
   {
